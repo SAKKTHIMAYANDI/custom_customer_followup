@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_followup" model="mail.template">
+        <field name="name">Customer Follow-up: Payment Reminder</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">{{ object.company_id.name or user.company_id.name }} - Payment reminder</field>
+        <field name="email_from">{{ (user.email_formatted or user.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.id }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Dear <t t-out="object.name or ''">Customer</t>,</p>
+    <t t-set="level" t-value="ctx.get('followup_level') or object.followup_level_id"/>
+    <t t-set="invoices" t-value="object._get_overdue_invoices()"/>
+    <p t-if="level and level.description" t-out="level.description"/>
+    <p t-else="">
+        Our records indicate that some payments on your account are still due.
+        Please find the details below. If the amount has already been paid,
+        please disregard this notice.
+    </p>
+    <table style="border-collapse: collapse; width: 100%; margin: 16px 0;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="border: 1px solid #ddd; padding: 6px; text-align: left;">Invoice</th>
+                <th style="border: 1px solid #ddd; padding: 6px; text-align: left;">Due Date</th>
+                <th style="border: 1px solid #ddd; padding: 6px; text-align: right;">Amount Due</th>
+            </tr>
+        </thead>
+        <tbody>
+            <t t-foreach="invoices" t-as="inv">
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 6px;" t-out="inv.name"/>
+                    <td style="border: 1px solid #ddd; padding: 6px;" t-out="inv.invoice_date_due"/>
+                    <td style="border: 1px solid #ddd; padding: 6px; text-align: right;"
+                        t-out="inv.amount_residual" t-options="{'widget': 'monetary', 'display_currency': inv.currency_id}"/>
+                </tr>
+            </t>
+        </tbody>
+    </table>
+    <p>Total overdue: <strong t-out="object.overdue_amount" t-options="{'widget': 'monetary', 'display_currency': object.company_id.currency_id or user.company_id.currency_id}"/></p>
+    <p>Thank you for your prompt attention.</p>
+    <p>Best regards,<br/><t t-out="user.name or ''">Accounting</t><br/><t t-out="user.company_id.name or ''">Company</t></p>
+</div>
+        </field>
+    </record>
+</odoo>

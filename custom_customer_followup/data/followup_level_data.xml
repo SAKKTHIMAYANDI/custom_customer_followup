@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="followup_level_1" model="followup.level">
+        <field name="name">Friendly Reminder</field>
+        <field name="delay">7</field>
+        <field name="send_email" eval="True"/>
+        <field name="mail_template_id" ref="mail_template_followup"/>
+        <field name="description">This is a friendly reminder that the invoices below are past their due date.</field>
+    </record>
+    <record id="followup_level_2" model="followup.level">
+        <field name="name">Second Reminder</field>
+        <field name="delay">15</field>
+        <field name="send_email" eval="True"/>
+        <field name="mail_template_id" ref="mail_template_followup"/>
+        <field name="description">We have not yet received payment for the invoices below. Please settle them as soon as possible.</field>
+    </record>
+    <record id="followup_level_3" model="followup.level">
+        <field name="name">Final Notice</field>
+        <field name="delay">30</field>
+        <field name="send_email" eval="True"/>
+        <field name="print_letter" eval="True"/>
+        <field name="mail_template_id" ref="mail_template_followup"/>
+        <field name="description">This is a final notice. Immediate payment of the overdue invoices below is required.</field>
+    </record>
+</odoo>

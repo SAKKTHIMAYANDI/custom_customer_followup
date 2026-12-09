@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_followup_level_list" model="ir.ui.view">
+        <field name="name">followup.level.list</field>
+        <field name="model">followup.level</field>
+        <field name="arch" type="xml">
+            <list string="Follow-up Levels">
+                <field name="name"/>
+                <field name="delay"/>
+                <field name="send_email"/>
+                <field name="print_letter"/>
+                <field name="mail_template_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_followup_level_form" model="ir.ui.view">
+        <field name="name">followup.level.form</field>
+        <field name="model">followup.level</field>
+        <field name="arch" type="xml">
+            <form string="Follow-up Level">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="delay"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="send_email"/>
+                            <field name="print_letter"/>
+                            <field name="mail_template_id" invisible="not send_email"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <separator string="Message"/>
+                    <field name="description" placeholder="Text shown in the email and the letter..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_followup_level" model="ir.actions.act_window">
+        <field name="name">Follow-up Levels</field>
+        <field name="res_model">followup.level</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
