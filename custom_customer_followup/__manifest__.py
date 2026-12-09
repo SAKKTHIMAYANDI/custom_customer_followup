@@ -31,6 +31,8 @@ Customer Follow-up
         'report/followup_report_template.xml',
         'views/menus.xml',
     ],
+    "price": 18.0,
+    "currency": "USD",
     'installable': True,
     'application': False,
 }
