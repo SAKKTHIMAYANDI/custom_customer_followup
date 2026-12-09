@@ -31,6 +31,9 @@ Customer Follow-up
         'report/followup_report_template.xml',
         'views/menus.xml',
     ],
+   'images': [
+        "static/description/banner.png"
+    ],
     "price": 18.0,
     "currency": "USD",
     'installable': True,
