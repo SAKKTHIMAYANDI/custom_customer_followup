@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_followup_level_user,followup.level user,followup.level,account.group_account_invoice,r,
+access_followup_level_manager,followup.level manager,followup.level,account.group_account_manager,crud,
+access_followup_send_wizard,followup.send.wizard,followup.send.wizard,account.group_account_invoice,crud,

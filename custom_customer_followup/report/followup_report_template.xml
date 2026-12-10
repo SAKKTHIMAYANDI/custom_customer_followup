@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Letter: one page per customer -->
+    <template id="report_followup_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="invoices" t-value="o._get_overdue_invoices()"/>
+                    <t t-set="level" t-value="o.followup_level_id"/>
+                    <div class="page">
+                        <div class="row mb-4">
+                            <div class="col-6 offset-6">
+                                <address t-field="o" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                            </div>
+                        </div>
+                        <p>Date: <span t-out="time.strftime('%Y-%m-%d')"/></p>
+                        <h3>Payment Reminder</h3>
+                        <p>Dear <span t-out="o.name"/>,</p>
+                        <p t-if="level and level.description" t-out="level.description"/>
+                        <p t-else="">
+                            Our records indicate that some payments on your account are still due.
+                            Please find the details below.
+                        </p>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Reference</th>
+                                    <th>Due Date</th>
+                                    <th class="text-end">Amount Due</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="invoices" t-as="inv">
+                                    <td><span t-field="inv.name"/></td>
+                                    <td><span t-field="inv.ref"/></td>
+                                    <td><span t-field="inv.invoice_date_due"/></td>
+                                    <td class="text-end">
+                                        <span t-field="inv.amount_residual"
+                                              t-options='{"widget": "monetary", "display_currency": inv.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            <strong>Total overdue:</strong>
+                            <span t-field="o.overdue_amount"
+                                  t-options='{"widget": "monetary", "display_currency": o.followup_currency_id}'/>
+                        </p>
+                        <p>If you have already paid, please disregard this letter. Thank you.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Consolidated: all customers in one document -->
+    <template id="report_followup_all">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h3>Consolidated Overdue Invoices</h3>
+                    <p>Date: <span t-out="time.strftime('%Y-%m-%d')"/></p>
+                    <t t-foreach="docs" t-as="o">
+                        <t t-set="invoices" t-value="o._get_overdue_invoices()"/>
+                        <t t-if="invoices">
+                            <h5 class="mt-4"><span t-out="o.name"/></h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Reference</th>
+                                        <th>Due Date</th>
+                                        <th class="text-end">Amount Due</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="invoices" t-as="inv">
+                                        <td><span t-field="inv.name"/></td>
+                                        <td><span t-field="inv.ref"/></td>
+                                        <td><span t-field="inv.invoice_date_due"/></td>
+                                        <td class="text-end">
+                                            <span t-field="inv.amount_residual"
+                                                  t-options='{"widget": "monetary", "display_currency": inv.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-end">
+                                <strong>Total:</strong>
+                                <span t-field="o.overdue_amount"
+                                      t-options='{"widget": "monetary", "display_currency": o.followup_currency_id}'/>
+                            </p>
+                        </t>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_followup_send_wizard_form" model="ir.ui.view">
+        <field name="name">followup.send.wizard.form</field>
+        <field name="model">followup.send.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Follow-ups">
+                <group>
+                    <field name="level_id"/>
+                    <field name="send_email"/>
+                    <field name="print_report"/>
+                </group>
+                <field name="partner_ids">
+                    <list>
+                        <field name="display_name"/>
+                        <field name="overdue_amount"/>
+                        <field name="followup_level_id"/>
+                        <field name="followup_status"/>
+                    </list>
+                </field>
+                <footer>
+                    <button string="Send" name="action_send" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_followup_send_wizard" model="ir.actions.act_window">
+        <field name="name">Send Follow-ups</field>
+        <field name="res_model">followup.send.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_followup_send_wizard_partners" model="ir.actions.act_window">
+        <field name="name">Send Follow-ups</field>
+        <field name="res_model">followup.send.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

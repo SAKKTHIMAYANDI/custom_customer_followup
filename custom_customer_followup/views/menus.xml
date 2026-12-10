@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- account.menu_finance_receivables exists in Community and Enterprise -->
+    <menuitem id="menu_customer_followup_root"
+              name="Follow-ups"
+              parent="account.menu_finance_receivables"
+              sequence="50"/>
+
+    <menuitem id="menu_customer_followup"
+              name="Customer Follow-ups"
+              parent="menu_customer_followup_root"
+              action="action_partner_followup"
+              sequence="10"/>
+
+    <menuitem id="menu_followup_send_wizard"
+              name="Send Reminders"
+              parent="menu_customer_followup_root"
+              action="action_followup_send_wizard"
+              sequence="20"/>
+
+    <menuitem id="menu_followup_level"
+              name="Follow-up Levels"
+              parent="account.account_account_menu"
+              action="action_followup_level"
+              groups="account.group_account_manager"
+              sequence="90"/>
+</odoo>
